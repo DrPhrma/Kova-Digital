@@ -2165,8 +2165,8 @@ export default function TealTreasuryLanding({
                 <span>© {brand} {new Date().getFullYear()}</span>
               </div>
               <div className="ttl-social kova-footer-social">
-                <a href="mailto:aadi.in@protonmail.com" aria-label="Email Kova Digital"><Icon d={I.mail} size={15} /></a>
-                <a href="https://instagram.com/by.kovadigital" target="_blank" rel="noreferrer" aria-label="Kova Digital on Instagram"><Icon d={I.instagram} size={15} /></a>
+                <a href="mailto:aadi.in@protonmail.com" aria-label="Email Kova Digital"><span>@</span></a>
+                <a href="https://instagram.com/by.kovadigital" target="_blank" rel="noreferrer" aria-label="Kova Digital on Instagram"><span>◎</span></a>
               </div>
             </div>
             <p className="ttl-legal">{footer.legal ?? brand + " is a made-up company and this page is a template. Nothing here is an offer of banking, investment or insurance products. Deposit insurance figures are illustrative; FDIC coverage applies only to deposits held at insured banks, up to the standard limit per depositor, per bank, per ownership category."}</p>
