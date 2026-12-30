@@ -1,0 +1,1 @@
+{"name":"kova-digital","version":"1.0.0","private":true,"type":"module","scripts":{"build":"vite build"},"dependencies":{"@vitejs/plugin-react":"latest","gsap":"^3.14.2","react":"^18.3.1","react-dom":"^18.3.1","vite":"latest"},"devDependencies":{}}
