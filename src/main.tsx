@@ -2,9 +2,9 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import TealTreasuryLanding from './components/teal-treasury-landing';
 import './site.css';
-function App(){return <TealTreasuryLanding
+function App(){const [dark,setDark]=React.useState(true);return <><button className="kova-theme-toggle" type="button" onClick={()=>setDark(v=>!v)} aria-label={dark?'Switch to light mode':'Switch to dark mode'}>{dark?'☼  Light mode':'☾  Dark mode'}</button><TealTreasuryLanding
  brand="Kova Digital"
- palette={{page:'#f4f3ed',paper:'#fffefa',ink:'#172a27',muted:'#68736d',rule:'#dfdfd5',deep:'#142c28',deepInk:'#f1f3ec',deepMuted:'#a6b5ac',gold:'#a17b45',lilac:'#dce6dc',lilacInk:'#203b31',accent:'#173b32',accentInk:'#ffffff',good:'#477b5c',chart:['#173b32','#a17b45','#9eaf9e'],glow:['#cbdccf','#e7d9bd','#d6d9e8']}}
+ palette={dark?{page:'#0b100e',paper:'#141b17',ink:'#edf3ed',muted:'#a0aea4',rule:'#29362e',deep:'#080d0b',deepInk:'#edf3ed',deepMuted:'#9aab9e',gold:'#c7a66a',lilac:'#26372d',lilacInk:'#e0eee2',accent:'#9ac5a4',accentInk:'#0b100e',good:'#8cc79c',chart:['#9ac5a4','#c7a66a','#7d9dca'],glow:['#1c3b2a','#493824','#263c49']}:{page:'#f4f3ed',paper:'#fffefa',ink:'#172a27',muted:'#68736d',rule:'#dfdfd5',deep:'#142c28',deepInk:'#f1f3ec',deepMuted:'#a6b5ac',gold:'#a17b45',lilac:'#dce6dc',lilacInk:'#203b31',accent:'#173b32',accentInk:'#ffffff',good:'#477b5c',chart:['#173b32','#a17b45','#9eaf9e'],glow:['#cbdccf','#e7d9bd','#d6d9e8']}}
  nav={{products:[{label:'Websites',text:'Clear, responsive websites for local and independent businesses.',href:'#features'},{label:'Digital tools',text:'Small, practical web tools and dashboards.',href:'#features'},{label:'Selected work',text:'A look at experiments from the Kova workbench.',href:'#resources'}],links:[{label:'Services',href:'#features'},{label:'Approach',href:'#benefits'},{label:'FAQ',href:'#faq'}],login:null,cta:{label:'Start a conversation',href:'#get-started'}}}
  hero={{title:'Digital ideas,\n*built with purpose.*',text:'Kova Digital helps independent businesses show up online with thoughtful websites and practical digital experiences — clear, useful, and made to work beautifully.',primary:{label:'Explore what we do',href:'#features'},secondary:{label:'See selected work',href:'#resources'}}}
  accounts={[{id:'site',name:'Business website',kind:'Responsive · Clear · Fast',balance:48},{id:'tools',name:'Digital tools',kind:'Useful workflows · Simple UX',balance:32},{id:'care',name:'Ongoing support',kind:'Updates · Improvements',balance:20}]}
@@ -19,6 +19,6 @@ function App(){return <TealTreasuryLanding
  operating={{title:'Small details. Better experiences.',text:'The aim is straightforward: make the digital side of your business easier to understand, easier to use and easier to grow.',link:{label:'Back to the top',href:'#top'}}}
  resources={{title:'From the Kova workbench',items:[{title:'Anvil — a browser-based utility toolkit',tag:'Personal project',art:'dashboard'},{title:'PepperVA — a local assistant experiment',tag:'Personal project',art:'multi'},{title:'Aadi Home Cloud — a private dashboard concept',tag:'Personal project',art:'report'},{title:'Aadi NETOPS — a network dashboard in progress',tag:'In development',art:'line'}]}}
  footer={{columns:[{title:'Explore',links:[{label:'Services',href:'#features'},{label:'Approach',href:'#benefits'},{label:'Workbench',href:'#resources'}]},{title:'Get in touch',links:[{label:'Start an enquiry',href:'#get-started'}]},{title:'Kova Digital',links:[{label:'Back to top',href:'#top'}]}],legal:'Kova Digital is an independent digital studio concept. Projects shown in the workbench are personal experiments, not client case studies. All project enquiries are subject to discussion and confirmation.'}}
- />}
+ /></>}
 
 createRoot(document.getElementById('root')!).render(<App/>);
