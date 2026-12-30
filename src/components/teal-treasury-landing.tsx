@@ -1286,7 +1286,7 @@ function SceneReport({ active, colors, reduced }: { active: boolean; accounts: T
 function Scene({ i, active, reduced, accounts, colors }: { i: number; active: boolean; reduced: boolean; accounts: TtlAccount[]; colors: string[] }) {
   const k = i % 3
   if (k === 0) return <SceneSetup active={active} reduced={reduced} />
-  if (k === 1) return <ScenePhone active={active} operating={accounts[0]?.balance ?? 0} />
+  if (k === 1) return <ScenePhone active={active} />
   return <SceneReport active={active} accounts={accounts} colors={colors} reduced={reduced} />
 }
 
