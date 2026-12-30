@@ -12,3 +12,17 @@ html{scroll-behavior:smooth}body{margin:0}#root{min-height:100vh}.ttl-root{font-
 .kova-theme-toggle:hover{transform:translateY(-2px);background:#223329;box-shadow:0 12px 32px rgba(0,0,0,.34)}
 .kova-theme-toggle:focus-visible{outline:3px solid #9ac5a4;outline-offset:4px}
 @media(max-width:600px){.kova-theme-toggle{right:14px;bottom:14px;min-height:42px;padding:0 14px}}
+
+/* Premium pointer follower + kinetic cursor trail */
+.kova-cursor-ring,.kova-cursor-core,.kova-cursor-trail{position:fixed;top:0;left:0;pointer-events:none;z-index:10000;border-radius:50%;will-change:transform,opacity}
+.kova-cursor-ring{width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid rgba(154,197,164,.8);background:rgba(154,197,164,.055);backdrop-filter:blur(2px);transition:width .2s ease,height .2s ease,margin .2s ease,border-color .2s ease,background .2s ease,opacity .2s ease}
+.kova-cursor-ring.is-hovering{width:54px;height:54px;margin:-27px 0 0 -27px;border-color:rgba(199,166,106,.9);background:rgba(154,197,164,.12)}
+.kova-cursor-core{width:5px;height:5px;margin:-2.5px 0 0 -2.5px;background:#c7a66a;box-shadow:0 0 12px rgba(199,166,106,.8);transition:opacity .2s ease}
+.kova-cursor-trail{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;background:rgba(154,197,164,.75);box-shadow:0 0 12px rgba(154,197,164,.3);transition:opacity .22s ease}
+.ttl-root a,.ttl-root button,.ttl-root input,.ttl-root textarea,.ttl-root select{transition:color .18s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.ttl-root a:focus-visible,.ttl-root button:focus-visible,.ttl-root input:focus-visible,.ttl-root textarea:focus-visible,.ttl-root select:focus-visible{outline:2px solid #9ac5a4;outline-offset:4px}
+.ttl-root button:active,.ttl-root a:active{transform:translateY(1px) scale(.985)}
+.ttl-root button:disabled,.ttl-root input:disabled,.ttl-root textarea:disabled,.ttl-root select:disabled{opacity:.48;cursor:not-allowed;filter:saturate(.55)}
+.ttl-root a:hover{text-decoration-color:#c7a66a}
+@media(hover:none),(pointer:coarse){.kova-cursor-ring,.kova-cursor-core,.kova-cursor-trail{display:none}}
+@media(prefers-reduced-motion:reduce){.kova-cursor-ring,.kova-cursor-core,.kova-cursor-trail{display:none!important}.ttl-root a,.ttl-root button,.ttl-root input,.ttl-root textarea,.ttl-root select{transition:none!important;scroll-behavior:auto!important}}
