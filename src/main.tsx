@@ -134,7 +134,6 @@ function KovaContent({hi}:{hi:boolean}){
   <section className="kova-section kova-about" id="about"><div className="kova-content-wrap kova-about-layout"><div><div className="kova-eyebrow">{c.aboutLabel}</div><h2>{c.aboutTitle}</h2><span className="kova-about-mark">K.</span></div><div>{c.about.map((p,i)=><p key={i}>{p}</p>)}</div></div></section>
   <section className="kova-section kova-faq" id="faq"><div className="kova-content-wrap"><div className="kova-eyebrow">{c.faqLabel}</div><div className="kova-heading-row"><h2>{c.faqTitle}</h2><p>{hi?'प्रोजेक्ट शुरू करने से पहले जानने योग्य बातें।':'The practical details to know before starting a project.'}</p></div><div className="kova-faq-list">{c.faqs.map((x,i)=><details key={x[0]}><summary><span>{String(i+1).padStart(2,'0')}</span>{x[0]}<b>+</b></summary><p>{x[1]}</p></details>)}</div></div></section>
   <section className="kova-contact" id="contact"><div className="kova-content-wrap kova-contact-layout"><div><div className="kova-eyebrow">{c.contactLabel}</div><h2>{c.contactTitle}</h2><p>{c.contactText}</p></div><div className="kova-contact-links"><a href="mailto:aadi.in@protonmail.com"><span>EMAIL</span><b>aadi.in@protonmail.com</b><i>↗</i></a><a href="https://instagram.com/by.kovadigital" target="_blank" rel="noreferrer"><span>INSTAGRAM</span><b>@by.kovadigital</b><i>↗</i></a><a href="https://instagram.com/aadivanquish" target="_blank" rel="noreferrer"><span>FOUNDER</span><b>@aadivanquish</b><i>↗</i></a></div></div></section>
-  <footer className="kova-footer"><div className="kova-content-wrap"><a href="#top" className="kova-footer-brand">KOVA<span>.</span></a><p>{c.footer}</p><span>© {new Date().getFullYear()} Kova Digital</span></div></footer>
  </main>
 }
 
@@ -168,18 +167,15 @@ function App(){
    coverage={null} pricing={null} faq={null}
    cta={null}
    operating={{title:'Small details. Better digital experiences.',text:'Kova Digital brings design, development and practical thinking together—so your website or digital product feels considered from the first interaction to the final detail.',link:{label:'Explore the Kova approach',href:'#why'}}}
-   resources={{title:'Independent projects from the workbench',items:[
-    {title:'Anvil · Browser productivity toolkit',tag:'Personal project',art:'dashboard',href:'https://drphrma.github.io/Anvil/'},
-    {title:'AadiOS · Digital interface project',tag:'Personal project',art:'report',href:'https://drphrma.github.io/AadiOS/'},
-    {title:'Project PepperVA · Local assistant',tag:'Personal project',art:'multi',href:'https://pepperva.runs-on.dev/'}
-   ]}}
+   resources={null}
    footer={{columns:[
     {title:'Explore',links:[{label:'Services',href:'#services'},{label:'Packages',href:'#pricing'},{label:'Selected work',href:'#work'}]},
     {title:'The studio',links:[{label:'Our approach',href:'#why'},{label:'About the founder',href:'#about'},{label:'FAQs',href:'#faq'}]},
     {title:'Get in touch',links:[{label:'Email Kova Digital',href:'mailto:aadi.in@protonmail.com'},{label:'Instagram',href:'https://instagram.com/by.kovadigital'}]}
    ],legal:'Kova Digital is an independent digital studio. Projects shown are personal projects unless clearly stated otherwise.'}}
-  />
-  <KovaContent hi={hi}/>
+  >
+   <KovaContent hi={hi}/>
+  </TealTreasuryLanding>
  </div>
 }
 createRoot(document.getElementById('root')!).render(<App/>);
