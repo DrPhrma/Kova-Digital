@@ -80,7 +80,6 @@ html{scroll-behavior:smooth}body{margin:0}#root{min-height:100vh}.ttl-root{font-
 /* Kova Digital content system */
 .kova-site{--kova-bg:#0b100e;--kova-panel:#141b17;--kova-panel-2:#19231d;--kova-text:#edf3ed;--kova-muted:#a0aea4;--kova-line:#29362e;--kova-gold:#c7a66a;--kova-green:#9ac5a4;background:var(--kova-bg);color:var(--kova-text);min-height:100vh}
 .kova-site.kova-light{--kova-bg:#f4f3ed;--kova-panel:#fffefa;--kova-panel-2:#eeeee6;--kova-text:#172a27;--kova-muted:#68736d;--kova-line:#dfdfd5;--kova-gold:#987744;--kova-green:#477b5c}
-.kova-site .ttl-device-wrap,.kova-site .ttl-floats{display:none!important}
 .kova-site .ttl-hero{padding-bottom:clamp(90px,12vw,160px)}
 .kova-site .ttl-hero-head{padding-bottom:0}
 .kova-site .ttl-hero-ctas a{min-width:164px}
@@ -176,3 +175,69 @@ html{scroll-behavior:smooth}body{margin:0}#root{min-height:100vh}.ttl-root{font-
 @media(max-width:900px){.kova-content-wrap{width:min(100% - 40px,700px)}.kova-services-grid,.kova-packages-grid,.kova-projects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kova-why-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kova-process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kova-heading-row{grid-template-columns:1fr;gap:18px}.kova-about-layout,.kova-contact-layout{grid-template-columns:1fr;gap:35px}.kova-about-layout>div:last-child{padding-top:0}.kova-about-mark{margin-top:22px}}
 @media(max-width:600px){.kova-content-wrap{width:calc(100% - 36px)}.kova-intro-strip .kova-content-wrap{display:block}.kova-intro-strip p{margin-top:8px;font-size:12px}.kova-section{padding:70px 0}.kova-heading-row{margin:16px 0 28px}.kova-services-grid,.kova-packages-grid,.kova-projects-grid,.kova-why-grid,.kova-process-grid{grid-template-columns:1fr}.kova-card{min-height:0;padding:24px}.kova-card h3{margin-top:28px}.kova-package{padding:25px 22px}.kova-package-top>p{min-height:0}.kova-project-visual{height:185px}.kova-faq-list summary{grid-template-columns:30px 1fr 20px;gap:10px;font-size:14px;padding:19px 0}.kova-faq-list details>p{margin:0 25px 22px 40px}.kova-contact-layout{gap:26px}.kova-contact-links a{grid-template-columns:75px 1fr 18px;gap:8px}.kova-contact-links a b{font-size:12px}.kova-footer .kova-content-wrap{align-items:flex-start;flex-direction:column;gap:12px}.kova-language-toggle{right:14px;bottom:68px}.kova-site .ttl-hero{padding-bottom:76px}}
 @media(prefers-reduced-motion:reduce){.kova-card,.kova-project,.kova-language-toggle{transition:none!important}.kova-card:hover,.kova-project:hover,.kova-language-toggle:hover{transform:none!important}}
+
+
+/* Kova-specific dashboard: keep the template's animated tablet, but make its
+   contents a genuine studio workspace rather than a finance product. */
+.kova-studio-dashboard .ttl-side-brand{gap:9px}
+.kova-studio-mark{display:grid;place-items:center;width:25px;height:25px;border-radius:7px;background:var(--ttl-ink);color:var(--ttl-paper);font:700 14px/1 "Space Grotesk",sans-serif;letter-spacing:-.08em}
+.kova-dashboard-side-note{padding:8px;color:var(--ttl-muted);font-size:10.5px;line-height:1.65}
+.kova-studio-dashboard .ttl-side-foot{font-size:10.5px}
+.kova-dashboard-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;padding:17px 0 14px}
+.kova-dashboard-heading .ttl-k{font-size:9px;letter-spacing:.14em}
+.kova-dashboard-heading h3{max-width:500px;margin:7px 0 5px;font-size:clamp(20px,2vw,28px);line-height:1.06}
+.kova-dashboard-heading p{color:var(--ttl-muted);font-size:11.5px;line-height:1.5}
+.kova-dashboard-heading>a{display:inline-flex;align-items:center;gap:12px;white-space:nowrap;padding:10px 13px;border-radius:7px;background:var(--ttl-ink);color:var(--ttl-paper);font-size:10.5px;font-weight:700}
+.kova-dashboard-heading>a span{color:var(--ttl-gold)}
+.kova-dashboard-capabilities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.kova-dashboard-capabilities article{min-width:0;min-height:104px;padding:12px;border:1px solid var(--ttl-rule);border-radius:9px;background:color-mix(in srgb,var(--ttl-paper) 85%,var(--ttl-page))}
+.kova-dashboard-capabilities article>span{display:block;margin-bottom:13px;color:var(--ttl-gold);font-size:8px;font-weight:800;letter-spacing:.12em}
+.kova-dashboard-capabilities article>b{display:block;font:600 13px/1.2 "Space Grotesk",sans-serif}
+.kova-dashboard-capabilities article>small{display:block;margin-top:6px;color:var(--ttl-muted);font-size:9.5px;line-height:1.45}
+.kova-dashboard-lower{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(150px,.65fr);gap:10px;margin-top:11px}
+.kova-dashboard-lower>div{min-width:0;padding:11px 12px;border:1px solid var(--ttl-rule);border-radius:9px}
+.kova-dashboard-lower>div>b{display:block;margin-bottom:7px;font-size:10.5px}
+.kova-dashboard-lower a{display:grid;grid-template-columns:68px minmax(0,1fr) 12px;gap:7px;align-items:center;padding:5px 0;border-top:1px solid var(--ttl-rule);font-size:9.5px}
+.kova-dashboard-lower a span{font-weight:700}
+.kova-dashboard-lower a small{overflow:hidden;color:var(--ttl-muted);text-overflow:ellipsis;white-space:nowrap;font-size:8.5px}
+.kova-dashboard-lower a i{font-style:normal;color:var(--ttl-gold)}
+.kova-dashboard-lower ol{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;padding-left:16px;color:var(--ttl-muted);font-size:9px}
+.kova-dashboard-service-list,.kova-dashboard-project-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.kova-dashboard-service-list article,.kova-dashboard-project-list>a{display:flex;align-items:flex-start;gap:10px;min-width:0;padding:13px;border:1px solid var(--ttl-rule);border-radius:9px;background:color-mix(in srgb,var(--ttl-paper) 85%,var(--ttl-page))}
+.kova-dashboard-service-list article>span,.kova-dashboard-project-list>a>span{color:var(--ttl-gold);font-size:9px;font-weight:800}
+.kova-dashboard-service-list article b,.kova-dashboard-project-list a b{display:block;font-size:11px}
+.kova-dashboard-service-list article small,.kova-dashboard-project-list a small{display:block;margin-top:4px;color:var(--ttl-muted);font-size:9px;line-height:1.4}
+.kova-dashboard-project-list>a>div{flex:1;min-width:0}
+.kova-dashboard-project-list>a>i{font-style:normal;color:var(--ttl-gold)}
+.kova-studio-float-card{position:relative;width:230px;min-height:78px;padding:13px 38px 12px 15px;border:1px solid color-mix(in srgb,var(--ttl-gold) 35%,var(--ttl-rule));border-radius:11px;background:var(--ttl-paper);color:var(--ttl-ink);box-shadow:0 18px 40px -20px rgba(0,0,0,.42)}
+.kova-studio-float-card>span{display:block;color:var(--ttl-gold);font-size:8px;font-weight:800;letter-spacing:.13em}
+.kova-studio-float-card>b{display:block;margin-top:5px;font:600 12px/1.2 "Space Grotesk",sans-serif}
+.kova-studio-float-card>small{display:block;margin-top:4px;color:var(--ttl-muted);font-size:9px}
+.kova-studio-float-card>i{position:absolute;right:14px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:color-mix(in srgb,var(--ttl-good) 13%,transparent);color:var(--ttl-good);font-style:normal;font-size:13px}
+.kova-studio-scene-card .ttl-rep-total{font-size:clamp(22px,2.5vw,32px);letter-spacing:-.05em}
+.kova-studio-scene-card .ttl-rep-row>div{min-width:0}
+.kova-studio-scene-card .ttl-rep-row span{font-size:10px}
+.kova-studio-scene-card .ttl-rep-row b{font-size:10px}
+.kova-studio-scene-card .ttl-legend{flex-wrap:wrap;gap:6px 12px}
+.kova-studio-scene-card .ttl-legend span{font-size:9px}
+@media(max-width:900px){
+ .kova-dashboard-heading{align-items:flex-start}
+ .kova-dashboard-heading h3{font-size:22px}
+}
+@media(max-width:720px){
+ .kova-studio-dashboard .ttl-main{padding:13px;overflow-y:auto}
+ .kova-dashboard-heading{display:block;padding:12px 0}
+ .kova-dashboard-heading h3{font-size:20px}
+ .kova-dashboard-heading>a{margin-top:9px}
+ .kova-dashboard-capabilities{grid-template-columns:1fr;gap:6px}
+ .kova-dashboard-capabilities article{min-height:0;padding:9px 11px}
+ .kova-dashboard-capabilities article>span{margin-bottom:5px}
+ .kova-dashboard-capabilities article>small{margin-top:3px}
+ .kova-dashboard-lower{grid-template-columns:1fr;margin-top:7px}
+ .kova-dashboard-lower>div:nth-child(2){display:none}
+ .kova-dashboard-service-list,.kova-dashboard-project-list{grid-template-columns:1fr}
+ .kova-studio-float-card{width:min(230px,calc(100vw - 70px))}
+}
+@media(prefers-reduced-motion:reduce){
+ .kova-studio-float-card{transition:none}
+}
