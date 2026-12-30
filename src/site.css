@@ -75,3 +75,104 @@ html{scroll-behavior:smooth}body{margin:0}#root{min-height:100vh}.ttl-root{font-
 @keyframes kova-metal{0%,100%{background-position:0% center}50%{background-position:100% center}}
 @media(hover:none),(pointer:coarse){.ttl-root :where(.ttl-card,.ttl-feature,.ttl-op-card,.ttl-res-card):hover{transform:none;box-shadow:none}}
 @media(prefers-reduced-motion:reduce){.ttl-hero:before,.ttl-root .ttl-h1 .ttl-gold,.ttl-root .ttl-h2 .ttl-gold{animation:none}.ttl-root .ttl-btn:before{display:none}.ttl-root :where(.ttl-card,.ttl-feature,.ttl-op-card,.ttl-res-card){transition:none}}
+
+
+/* Kova Digital content system */
+.kova-site{--kova-bg:#0b100e;--kova-panel:#141b17;--kova-panel-2:#19231d;--kova-text:#edf3ed;--kova-muted:#a0aea4;--kova-line:#29362e;--kova-gold:#c7a66a;--kova-green:#9ac5a4;background:var(--kova-bg);color:var(--kova-text);min-height:100vh}
+.kova-site.kova-light{--kova-bg:#f4f3ed;--kova-panel:#fffefa;--kova-panel-2:#eeeee6;--kova-text:#172a27;--kova-muted:#68736d;--kova-line:#dfdfd5;--kova-gold:#987744;--kova-green:#477b5c}
+.kova-site .ttl-device-wrap,.kova-site .ttl-floats{display:none!important}
+.kova-site .ttl-hero{padding-bottom:clamp(90px,12vw,160px)}
+.kova-site .ttl-hero-head{padding-bottom:0}
+.kova-site .ttl-hero-ctas a{min-width:164px}
+.kova-controls{position:relative;z-index:10001}
+.kova-language-toggle{position:fixed;right:24px;bottom:82px;z-index:10002;min-height:40px;padding:0 16px;border:1px solid rgba(154,197,164,.38);border-radius:999px;background:#17231c;color:#edf3ed;font:700 13px Manrope,system-ui,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.24);cursor:pointer;transition:transform .2s ease,background .2s ease}
+.kova-language-toggle:hover{transform:translateY(-2px);background:#26372d}
+.kova-content{background:var(--kova-bg);color:var(--kova-text)}
+.kova-content-wrap{width:min(1180px,calc(100% - 64px));margin:0 auto}
+.kova-intro-strip{border-top:1px solid var(--kova-line);border-bottom:1px solid var(--kova-line);padding:23px 0;background:var(--kova-panel)}
+.kova-intro-strip .kova-content-wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.kova-intro-strip span,.kova-eyebrow{font:800 10px/1.4 Manrope,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--kova-gold)}
+.kova-intro-strip p{margin:0;color:var(--kova-muted);font-size:14px}
+.kova-section{padding:clamp(76px,9vw,126px) 0;border-bottom:1px solid var(--kova-line);scroll-margin-top:40px}
+.kova-heading-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.7fr);align-items:end;gap:52px;margin:18px 0 42px}
+.kova-heading-row h2,.kova-about-layout h2,.kova-contact-layout h2{font:650 clamp(34px,5vw,62px)/1.02 "Space Grotesk",Manrope,sans-serif;letter-spacing:-.055em;margin:0;max-width:720px}
+.kova-heading-row p{max-width:440px;margin:0 0 5px;color:var(--kova-muted);font-size:15px;line-height:1.8}
+.kova-services-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.kova-card{position:relative;min-height:260px;padding:28px;border:1px solid var(--kova-line);border-radius:15px;background:var(--kova-panel);overflow:hidden;transition:transform .28s,border-color .28s,box-shadow .28s}
+.kova-card:hover,.kova-project:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--kova-gold) 60%,var(--kova-line));box-shadow:0 22px 50px -34px rgba(0,0,0,.65)}
+.kova-index,.kova-why-card>span{display:block;color:var(--kova-gold);font:700 11px Manrope,system-ui,sans-serif;letter-spacing:.14em}
+.kova-card h3,.kova-why-card h3,.kova-process-card h3,.kova-project-body h3{font:650 22px/1.2 "Space Grotesk",Manrope,sans-serif;letter-spacing:-.035em;margin:36px 0 12px}
+.kova-card p,.kova-why-card p,.kova-process-card p,.kova-project-body p{font-size:14px;line-height:1.75;color:var(--kova-muted);margin:0}
+.kova-card small{display:block;margin-top:22px;padding-top:16px;border-top:1px solid var(--kova-line);color:var(--kova-gold);font-size:11px;line-height:1.6}
+.kova-card>i{position:absolute;right:25px;top:25px;color:var(--kova-muted);font-style:normal}
+.kova-difference{background:var(--kova-panel)}
+.kova-why-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.kova-why-card{padding-top:22px;border-top:1px solid var(--kova-line)}
+.kova-why-card h3{margin:24px 0 10px;font-size:19px}
+.kova-packages-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.kova-package{position:relative;display:flex;flex-direction:column;padding:30px 27px 25px;border:1px solid var(--kova-line);border-radius:16px;background:var(--kova-panel);min-width:0}
+.kova-package.featured{border-color:var(--kova-gold);background:linear-gradient(160deg,color-mix(in srgb,var(--kova-gold) 10%,var(--kova-panel)),var(--kova-panel) 48%);box-shadow:0 20px 55px -42px var(--kova-gold)}
+.kova-package-top>span{font:800 9px Manrope,system-ui,sans-serif;letter-spacing:.16em;color:var(--kova-gold)}
+.kova-package h3{font:650 27px "Space Grotesk",Manrope,sans-serif;margin:20px 0 9px;letter-spacing:-.04em}
+.kova-package-top>strong{display:block;font:650 clamp(22px,2.5vw,30px) "Space Grotesk",Manrope,sans-serif;letter-spacing:-.05em;color:var(--kova-green);min-height:40px}
+.kova-package-top>p{font-size:13px;line-height:1.7;color:var(--kova-muted);min-height:68px;margin:12px 0 20px}
+.kova-package ul{list-style:none;margin:0;padding:20px 0;border-top:1px solid var(--kova-line);display:grid;gap:13px;flex:1}
+.kova-package li{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;color:var(--kova-text)}
+.kova-package li span{color:var(--kova-green);font-weight:800}
+.kova-support{padding:16px 0;border-top:1px solid var(--kova-line);display:flex;flex-direction:column;gap:6px}
+.kova-support span{font-size:13px;color:var(--kova-muted)}
+.kova-support b{font-size:13px}
+.kova-card-link{display:flex;justify-content:space-between;align-items:center;text-decoration:none;border-radius:8px;background:var(--kova-green);color:#0b100e;padding:14px 16px;font-size:12px;font-weight:800;margin-top:14px}
+.kova-card-link:hover{filter:brightness(1.08)}
+.kova-pricing-foot{max-width:900px;margin:26px 0 0;color:var(--kova-muted);font-size:12px;line-height:1.8}
+.kova-process{background:var(--kova-panel)}
+.kova-process-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.kova-process-card{padding:25px;border:1px solid var(--kova-line);border-radius:13px;background:var(--kova-bg)}
+.kova-process-card>span{font:700 12px Manrope,system-ui,sans-serif;color:var(--kova-gold);letter-spacing:.15em}
+.kova-process-card h3{margin:28px 0 10px;font-size:20px}
+.kova-projects-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.kova-project{border:1px solid var(--kova-line);border-radius:15px;overflow:hidden;background:var(--kova-panel);transition:transform .28s,border-color .28s,box-shadow .28s}
+.kova-project-visual{height:210px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:24px;background:radial-gradient(circle at 75% 25%,rgba(154,197,164,.2),transparent 38%),linear-gradient(135deg,#1d3026,#0c1510);color:#eef4ed}
+.kova-project-visual.project-1{background:radial-gradient(circle at 75% 25%,rgba(199,166,106,.22),transparent 38%),linear-gradient(135deg,#292a22,#111510)}
+.kova-project-visual.project-2{background:radial-gradient(circle at 75% 25%,rgba(125,157,202,.22),transparent 38%),linear-gradient(135deg,#1c2930,#101615)}
+.kova-project-visual>span{font:800 9px Manrope,system-ui,sans-serif;letter-spacing:.17em;text-transform:uppercase;color:#c7a66a}
+.kova-project-visual>b{font:650 34px "Space Grotesk",sans-serif;letter-spacing:-.06em;z-index:1}
+.kova-project-visual>i{position:absolute;right:24px;top:22px;font-style:normal}
+.project-orbit{position:absolute;width:210px;height:210px;border:1px solid rgba(210,225,211,.2);border-radius:50%;right:-65px;bottom:-125px;box-shadow:0 0 0 24px rgba(210,225,211,.035),0 0 0 48px rgba(210,225,211,.025)}
+.kova-project-body{padding:23px}
+.kova-project-body h3{margin:0 0 10px;font-size:21px}
+.kova-project-body>div{display:flex;gap:20px;flex-wrap:wrap;margin-top:23px;padding-top:17px;border-top:1px solid var(--kova-line)}
+.kova-project-body a{font-size:12px;font-weight:800;color:var(--kova-green);text-decoration:none}
+.kova-about{background:var(--kova-panel)}
+.kova-about-layout{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.kova-about-layout h2{font-size:clamp(34px,4.5vw,54px);margin-top:18px}
+.kova-about-mark{display:block;margin-top:45px;font:700 100px/.8 "Space Grotesk",sans-serif;color:var(--kova-gold);opacity:.8;letter-spacing:-.1em}
+.kova-about-layout>div:last-child{padding-top:32px}
+.kova-about-layout>div:last-child p{font-size:15px;line-height:1.9;color:var(--kova-muted);margin:0 0 18px}
+.kova-faq{background:var(--kova-bg)}
+.kova-faq-list{border-top:1px solid var(--kova-line)}
+.kova-faq-list details{border-bottom:1px solid var(--kova-line)}
+.kova-faq-list summary{display:grid;grid-template-columns:45px 1fr 24px;align-items:center;gap:16px;padding:22px 2px;cursor:pointer;list-style:none;font:600 16px "Space Grotesk",Manrope,sans-serif}
+.kova-faq-list summary::-webkit-details-marker{display:none}
+.kova-faq-list summary>span{font:700 10px Manrope,sans-serif;letter-spacing:.12em;color:var(--kova-gold)}
+.kova-faq-list summary>b{font-size:22px;font-weight:400;color:var(--kova-green);text-align:center;transition:transform .2s}
+.kova-faq-list details[open] summary>b{transform:rotate(45deg)}
+.kova-faq-list details>p{max-width:760px;margin:0 48px 24px 61px;color:var(--kova-muted);font-size:14px;line-height:1.8}
+.kova-contact{padding:clamp(70px,9vw,115px) 0;background:linear-gradient(130deg,#14271c,#0b100e 65%);color:#edf3ed}
+.kova-contact-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}
+.kova-contact-layout h2{font-size:clamp(38px,5vw,62px);margin:18px 0}
+.kova-contact-layout>div:first-child>p{max-width:540px;color:#a0aea4;font-size:15px;line-height:1.8}
+.kova-contact-links{border-top:1px solid rgba(237,243,237,.18)}
+.kova-contact-links a{display:grid;grid-template-columns:100px 1fr 20px;gap:12px;align-items:center;padding:19px 0;border-bottom:1px solid rgba(237,243,237,.18);color:#edf3ed;text-decoration:none}
+.kova-contact-links a span{font:800 9px Manrope,sans-serif;letter-spacing:.15em;color:#c7a66a}
+.kova-contact-links a b{font-size:13px;overflow-wrap:anywhere}
+.kova-contact-links a i{font-style:normal;color:#9ac5a4}
+.kova-footer{padding:30px 0;background:#080d0b;color:#a0aea4}
+.kova-footer .kova-content-wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.kova-footer-brand{font:700 23px "Space Grotesk",sans-serif;color:#edf3ed;text-decoration:none;letter-spacing:-.06em}
+.kova-footer-brand span{color:#c7a66a}
+.kova-footer p{font-size:11px;line-height:1.6;max-width:520px;margin:0}
+.kova-footer>div>span{font-size:11px;white-space:nowrap}
+@media(max-width:900px){.kova-content-wrap{width:min(100% - 40px,700px)}.kova-services-grid,.kova-packages-grid,.kova-projects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kova-why-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kova-process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kova-heading-row{grid-template-columns:1fr;gap:18px}.kova-about-layout,.kova-contact-layout{grid-template-columns:1fr;gap:35px}.kova-about-layout>div:last-child{padding-top:0}.kova-about-mark{margin-top:22px}}
+@media(max-width:600px){.kova-content-wrap{width:calc(100% - 36px)}.kova-intro-strip .kova-content-wrap{display:block}.kova-intro-strip p{margin-top:8px;font-size:12px}.kova-section{padding:70px 0}.kova-heading-row{margin:16px 0 28px}.kova-services-grid,.kova-packages-grid,.kova-projects-grid,.kova-why-grid,.kova-process-grid{grid-template-columns:1fr}.kova-card{min-height:0;padding:24px}.kova-card h3{margin-top:28px}.kova-package{padding:25px 22px}.kova-package-top>p{min-height:0}.kova-project-visual{height:185px}.kova-faq-list summary{grid-template-columns:30px 1fr 20px;gap:10px;font-size:14px;padding:19px 0}.kova-faq-list details>p{margin:0 25px 22px 40px}.kova-contact-layout{gap:26px}.kova-contact-links a{grid-template-columns:75px 1fr 18px;gap:8px}.kova-contact-links a b{font-size:12px}.kova-footer .kova-content-wrap{align-items:flex-start;flex-direction:column;gap:12px}.kova-language-toggle{right:14px;bottom:68px}.kova-site .ttl-hero{padding-bottom:76px}}
+@media(prefers-reduced-motion:reduce){.kova-card,.kova-project,.kova-language-toggle{transition:none!important}.kova-card:hover,.kova-project:hover,.kova-language-toggle:hover{transform:none!important}}
