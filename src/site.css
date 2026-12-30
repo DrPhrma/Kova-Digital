@@ -1,1 +1,14 @@
 html{scroll-behavior:smooth}body{margin:0}#root{min-height:100vh}.ttl-root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.ttl-root a{cursor:pointer}::selection{background:#cbdccf;color:#142c28}
+
+/* Kova Digital theme switch */
+.kova-theme-toggle{
+  position:fixed;right:24px;bottom:24px;z-index:9999;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;padding:0 17px;border:1px solid rgba(154,197,164,.38);
+  border-radius:999px;background:#17231c;color:#edf3ed;
+  box-shadow:0 8px 28px rgba(0,0,0,.28);font:600 13px/1.2 Inter,ui-sans-serif,system-ui,sans-serif;
+  letter-spacing:.01em;cursor:pointer;transition:transform .2s ease,background .2s ease,box-shadow .2s ease;
+}
+.kova-theme-toggle:hover{transform:translateY(-2px);background:#223329;box-shadow:0 12px 32px rgba(0,0,0,.34)}
+.kova-theme-toggle:focus-visible{outline:3px solid #9ac5a4;outline-offset:4px}
+@media(max-width:600px){.kova-theme-toggle{right:14px;bottom:14px;min-height:42px;padding:0 14px}}
