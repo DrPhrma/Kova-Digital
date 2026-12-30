@@ -47,7 +47,7 @@ export type TtlCoverageItem = { title: string; text: string }
 
 export type TtlFaq = { q: string; a: string }
 
-export type TtlResourceArt = "dashboard" | "report" | "line" | "multi"
+export type TtlResourceArt = "dashboard" | "report" | "line" | "multi" | "anvil" | "aadios" | "pepper"
 
 export type TtlResource = { title: string; tag: string; art?: TtlResourceArt; href?: string }
 
@@ -139,6 +139,7 @@ export interface TealTreasuryLandingProps {
   /** Minimum height of the page. A definite length, so it survives any host layout. */
   height?: string
   className?: string
+  children?: React.ReactNode
 }
 
 // #region content
@@ -700,6 +701,59 @@ const RANGES = [
 ]
 const RANGE_SERIES = RANGES.map((r) => series(r.seed, 36, r.vol, r.drift))
 
+function KovaStudioDashboard() {
+  const [view, setView] = React.useState("overview" as "overview" | "services" | "work")
+  const projects = [
+    { name: "Anvil", type: "Browser productivity toolkit", href: "https://drphrma.github.io/Anvil/" },
+    { name: "AadiOS", type: "Digital interface project", href: "https://drphrma.github.io/AadiOS/" },
+    { name: "Project PepperVA", type: "Local AI assistant project", href: "https://pepperva.runs-on.dev/" },
+  ]
+  const services = [
+    ["Business websites", "Responsive online experiences for brands and businesses."],
+    ["Landing pages", "Focused pages for products, services and campaigns."],
+    ["UI / UX design", "Clear structure, visual direction and thoughtful interactions."],
+    ["Web applications", "Custom browser-based tools, dashboards and workflows."],
+  ]
+  return (
+    <div className="ttl-dash kova-studio-dashboard">
+      <aside className="ttl-side">
+        <div className="ttl-side-brand"><span className="kova-studio-mark">K.</span><span>Kova Digital</span></div>
+        <div className="ttl-side-label">Workspace</div>
+        <button type="button" className="ttl-side-item" data-on={view === "overview" || undefined} onClick={() => setView("overview")}><Icon d={I.grid} size={14} />Overview</button>
+        <button type="button" className="ttl-side-item" data-on={view === "services" || undefined} onClick={() => setView("services")}><Icon d={I.doc} size={14} />Services</button>
+        <button type="button" className="ttl-side-item" data-on={view === "work" || undefined} onClick={() => setView("work")}><Icon d={I.list} size={14} />Selected work</button>
+        <div className="ttl-side-label">Studio</div>
+        <div className="kova-dashboard-side-note">Independent digital studio<br />India · Project-based</div>
+        <div className="ttl-side-foot"><Icon d={I.check} size={14} /> Thoughtful by design</div>
+      </aside>
+      <div className="ttl-main kova-studio-main">
+        <div className="ttl-crumbs"><span>Studio</span><span aria-hidden="true">/</span><b>{view === "overview" ? "Overview" : view === "services" ? "Services" : "Selected work"}</b><span className="ttl-live"><i />Independent studio</span></div>
+        <div className="kova-dashboard-heading">
+          <div><div className="ttl-k">DESIGN · DEVELOPMENT · DELIVERY</div><h3 className="ttl-h3">{view === "overview" ? "Thoughtfully designed. Custom built." : view === "services" ? "Digital solutions, made useful." : "Selected work from the workbench."}</h3><p>{view === "overview" ? "A considered approach to websites, digital tools and custom web experiences." : view === "services" ? "Every build starts with your goals and the people who will use it." : "Independent projects and experiments—not client commissions."}</p></div>
+          <a href="#contact">Start a project <span>↗</span></a>
+        </div>
+        {view === "overview" ? (
+          <>
+            <div className="kova-dashboard-capabilities">
+              <article><span>01 / WEB</span><b>Business websites</b><small>Clear, responsive and tailored to your brand.</small></article>
+              <article><span>02 / DESIGN</span><b>UI / UX</b><small>Thoughtful layouts and purposeful interactions.</small></article>
+              <article><span>03 / BUILD</span><b>Web applications</b><small>Custom tools, dashboards and workflows.</small></article>
+            </div>
+            <div className="kova-dashboard-lower">
+              <div><b>Selected work</b>{projects.map((p) => <a key={p.name} href={p.href} target="_blank" rel="noreferrer"><span>{p.name}</span><small>{p.type}</small><i>↗</i></a>)}</div>
+              <div><b>Project flow</b><ol><li>Discovery</li><li>Design</li><li>Development</li><li>Launch</li></ol></div>
+            </div>
+          </>
+        ) : view === "services" ? (
+          <div className="kova-dashboard-service-list">{services.map((s, i) => <article key={s[0]}><span>0{i + 1}</span><div><b>{s[0]}</b><small>{s[1]}</small></div></article>)}</div>
+        ) : (
+          <div className="kova-dashboard-project-list">{projects.map((p, i) => <a key={p.name} href={p.href} target="_blank" rel="noreferrer"><span>0{i + 1}</span><div><b>{p.name}</b><small>{p.type}</small></div><i>↗</i></a>)}</div>
+        )}
+      </div>
+    </div>
+  )
+}
+
 function Dashboard(props: {
   brand: string
   fund: string
@@ -1095,7 +1149,7 @@ function FlowCard({ title, amount, note, from, to, flash }: { title: string; amo
 
 /* ------------------------------------------------------------------ feature scenes */
 
-const SETUP_ITEMS = ["Treasury vault account", "FDIC-insured operating account", "Money market fund account", "Link existing accounts"]
+const SETUP_ITEMS = ["Homepage & navigation", "Services and selected work", "Responsive layouts", "Contact and launch checks"]
 
 function SceneSetup({ active, reduced }: { active: boolean; reduced: boolean }) {
   const [done, setDone] = React.useState(reduced ? SETUP_ITEMS.length : 0)
@@ -1117,12 +1171,9 @@ function SceneSetup({ active, reduced }: { active: boolean; reduced: boolean }) 
     <div className="ttl-scene ttl-scene-setup">
       <div className="ttl-setup-card">
         <div className="ttl-setup-head">
-          <span>
-            <b>New fund</b>
-            <small>Vaultline Fund III, L.P.</small>
-          </span>
+          <span><b>Website project</b><small>Kova Digital · Project structure</small></span>
           <button type="button" className="ttl-btn ttl-btn-dark ttl-btn-sm" onClick={() => setRun((r) => r + 1)}>
-            Add accounts <Icon d={I.plus} size={14} />
+            Review sections <Icon d={I.arrow} size={14} />
           </button>
         </div>
         <ul className="ttl-setup-list">
@@ -1131,24 +1182,18 @@ function SceneSetup({ active, reduced }: { active: boolean; reduced: boolean }) 
             return (
               <li key={t}>
                 <button type="button" data-on={on || undefined} data-last={i === SETUP_ITEMS.length - 1 || undefined} onClick={() => (i < done ? setOff((o) => (o.includes(i) ? o.filter((x) => x !== i) : [...o, i])) : setDone(i + 1))}>
-                  <span className="ttl-setup-ic">{i === 0 ? <Icon d={I.vault} size={15} /> : i === 1 ? <Icon d={I.shield} size={15} /> : i === 2 ? <Icon d={I.network} size={15} /> : <Icon d={I.swap} size={15} />}</span>
+                  <span className="ttl-setup-ic">{i === 0 ? <Icon d={I.grid} size={15} /> : i === 1 ? <Icon d={I.doc} size={15} /> : i === 2 ? <Icon d={I.check} size={15} /> : <Icon d={I.arrow} size={15} />}</span>
                   {t}
-                  <span className="ttl-tick">
-                    <Icon d={I.check} size={13} stroke={2.4} />
-                  </span>
+                  <span className="ttl-tick"><Icon d={I.check} size={13} stroke={2.4} /></span>
                 </button>
               </li>
             )
           })}
         </ul>
         <div className="ttl-setup-foot">
-          <span>
-            {ready} of {SETUP_ITEMS.length} ready
-          </span>
-          <span className="ttl-meter">
-            <i style={{ width: (ready / SETUP_ITEMS.length) * 100 + "%" }} />
-          </span>
-          <span>{ready === SETUP_ITEMS.length ? "4m 12s" : "…"}</span>
+          <span>{ready} of {SETUP_ITEMS.length} sections ready</span>
+          <span className="ttl-meter"><i style={{ width: (ready / SETUP_ITEMS.length) * 100 + "%" }} /></span>
+          <span>{ready === SETUP_ITEMS.length ? "Ready to build" : "In progress"}</span>
         </div>
         <svg className="ttl-svg ttl-cursor" data-at={done >= SETUP_ITEMS.length - 1 ? "last" : undefined} data-click={done >= SETUP_ITEMS.length || undefined} width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M5 3l14 7.5-6.2 1.6L10 18.5z" fill="var(--ttl-ink)" stroke="var(--ttl-paper)" strokeWidth="1.4" strokeLinejoin="round" />
@@ -1158,67 +1203,30 @@ function SceneSetup({ active, reduced }: { active: boolean; reduced: boolean }) 
   )
 }
 
-function ScenePhone({ active, operating }: { active: boolean; operating: number }) {
+function ScenePhone({ active }: { active: boolean }) {
   const [sheet, setSheet] = React.useState(false)
-  const [amt, setAmt] = React.useState(5)
-  const [state, setState] = React.useState("idle" as "idle" | "sending" | "sent")
-  React.useEffect(() => {
-    if (!active) setSheet(false)
-  }, [active])
-  const send = () => {
-    setState("sending")
-    setTimeout(() => setState("sent"), 900)
-  }
+  React.useEffect(() => { if (!active) setSheet(false) }, [active])
   return (
     <div className="ttl-scene ttl-scene-phone">
       <span className="ttl-bokeh" aria-hidden="true" />
-      <div className="ttl-chipfloat ttl-chipfloat-a" aria-hidden="true">
-        <Icon d={I.check} size={12} stroke={2.4} /> Wire released · $2.15M
-      </div>
-      <div className="ttl-chipfloat ttl-chipfloat-b" aria-hidden="true">
-        Capital call due · Nov 3
-      </div>
+      <div className="ttl-chipfloat ttl-chipfloat-a" aria-hidden="true"><Icon d={I.check} size={12} stroke={2.4} /> Responsive layout checked</div>
+      <div className="ttl-chipfloat ttl-chipfloat-b" aria-hidden="true">Designed for smaller screens</div>
       <div className="ttl-phone">
         <div className="ttl-phone-screen">
-          <div className="ttl-phone-status">
-            <span>9:41</span>
-            <i />
-          </div>
-          <div className="ttl-phone-k">Operating funds</div>
-          <div className="ttl-phone-bal">{formatCompact(operating)}</div>
+          <div className="ttl-phone-status"><span>9:41</span><i /></div>
+          <div className="ttl-phone-k">KOVA DIGITAL</div>
+          <div className="ttl-phone-bal">Thoughtfully<br />designed.</div>
           <svg className="ttl-svg ttl-phone-chart" viewBox="0 0 180 48" width="180" height="48" preserveAspectRatio="none" aria-hidden="true">
             <path d="M0 40 C20 36 28 30 44 31 S70 18 88 22 118 8 136 12 164 4 180 6" fill="none" stroke="var(--ttl-gold)" strokeWidth="1.8" />
           </svg>
-          <div className="ttl-phone-card">
-            <span>Credit available</span>
-            <b>$25,000,000</b>
-          </div>
-          <button type="button" className="ttl-phone-btn" onClick={() => setSheet(true)}>
-            {state === "sent" ? "Request sent ✓" : "Request a line of credit"}
-          </button>
+          <div className="ttl-phone-card"><span>What we create</span><b>Websites · Tools · Web apps</b></div>
+          <button type="button" className="ttl-phone-btn" onClick={() => setSheet(true)}>Explore services</button>
           <div className="ttl-phone-sheet" data-open={sheet || undefined}>
             <div className="ttl-phone-grip" />
-            {state === "sent" ? (
-              <div className="ttl-phone-sent">
-                <span className="ttl-done-ic">
-                  <Icon d={I.check} size={16} stroke={2.4} />
-                </span>
-                <b>${amt}M requested</b>
-                <small>Decision within 2 business days</small>
-                <button type="button" onClick={() => setSheet(false)}>
-                  Done
-                </button>
-              </div>
-            ) : (
-              <>
-                <b>Capital call line</b>
-                <div className="ttl-phone-amt">${amt},000,000</div>
-                <input type="range" min={1} max={25} value={amt} onChange={(e) => setAmt(+e.target.value)} aria-label="Line amount, millions" className="ttl-range" style={{ "--ttl-fill": ((amt - 1) / 24) * 100 + "%" } as React.CSSProperties} tabIndex={sheet ? 0 : -1} />
-                <button type="button" onClick={send} disabled={state === "sending"} tabIndex={sheet ? 0 : -1}>
-                  {state === "sending" ? "Submitting…" : "Submit request"}
-                </button>
-              </>
-            )}
+            <b>Digital services</b>
+            <div className="ttl-phone-amt">Websites · UI / UX · Applications</div>
+            <small>Designed around your goals.</small>
+            <button type="button" onClick={() => setSheet(false)}>Back to preview</button>
           </div>
         </div>
       </div>
@@ -1226,65 +1234,49 @@ function ScenePhone({ active, operating }: { active: boolean; operating: number 
   )
 }
 
-const FUNDS = [
-  { name: "Fund I", share: 0.46 },
-  { name: "Fund II", share: 0.37 },
-  { name: "SPVs", share: 0.17 },
+const STUDIO_SERVICES = [
+  { name: "Websites", value: 38 },
+  { name: "UI / UX", value: 32 },
+  { name: "Web applications", value: 30 },
+]
+const STUDIO_STAGES = [
+  { name: "Discovery", value: 28 },
+  { name: "Design", value: 26 },
+  { name: "Development", value: 30 },
+  { name: "Launch", value: 16 },
 ]
 
-function SceneReport({ active, accounts, colors, reduced }: { active: boolean; accounts: TtlAccount[]; colors: string[]; reduced: boolean }) {
-  const [by, setBy] = React.useState("accounts" as "accounts" | "funds")
-  const total = accounts.reduce((a, b) => a + b.balance, 0)
-  const parts = by === "accounts" ? accounts.map((a) => ({ name: a.name, v: a.balance })) : FUNDS.map((f) => ({ name: f.name, v: total * f.share }))
-  const target = parts.map((p) => (active && total ? (p.v / total) * 100 : 0))
+function SceneReport({ active, colors, reduced }: { active: boolean; accounts: TtlAccount[]; colors: string[]; reduced: boolean }) {
+  const [by, setBy] = React.useState("services" as "services" | "process")
+  const parts = by === "services" ? STUDIO_SERVICES : STUDIO_STAGES
+  const total = parts.reduce((sum, p) => sum + p.value, 0)
+  const target = parts.map((p) => (active && total ? (p.value / total) * 100 : 0))
   while (target.length < 3) target.push(0)
-  const w = useTween(target.slice(0, 3), reduced, 1000)
-  const t = useTween([active ? total : 0], reduced, 1400)
-  const pct = percentages(parts.map((p) => p.v))
+  const w = useTween(target, reduced, 1000)
   return (
     <div className="ttl-scene ttl-scene-report">
       <div className="ttl-rep-card ttl-rep-back" aria-hidden="true" />
-      <div className="ttl-rep-card">
+      <div className="ttl-rep-card kova-studio-scene-card">
         <div className="ttl-rep-head">
-          <b>Overview</b>
-          <div className="ttl-seg" role="tablist" aria-label="Group by">
-            <button type="button" role="tab" aria-selected={by === "accounts"} onClick={() => setBy("accounts")}>
-              Accounts
-            </button>
-            <button type="button" role="tab" aria-selected={by === "funds"} onClick={() => setBy("funds")}>
-              Funds
-            </button>
+          <b>Studio workspace</b>
+          <div className="ttl-seg" role="tablist" aria-label="Preview services or project process">
+            <button type="button" role="tab" aria-selected={by === "services"} onClick={() => setBy("services")}>Services</button>
+            <button type="button" role="tab" aria-selected={by === "process"} onClick={() => setBy("process")}>Process</button>
           </div>
         </div>
-        <div className="ttl-k">Total balance</div>
-        <div className="ttl-rep-total">{formatMoney(t[0])}</div>
+        <div className="ttl-k">{by === "services" ? "Core capabilities" : "Project workflow"}</div>
+        <div className="ttl-rep-total">{by === "services" ? "Digital experiences" : "Idea to launch"}</div>
         <div className="ttl-rep-row">
           {parts.slice(0, 3).map((p, i) => (
-            <div key={p.name}>
-              <span>
-                <i style={{ background: colors[i % colors.length] }} />
-                {p.name}
-              </span>
-              <b>{formatCompact(p.v)}</b>
-            </div>
+            <div key={p.name}><span><i style={{ background: colors[i % colors.length] }} />{p.name}</span><b>{String(i + 1).padStart(2, "0")}</b></div>
           ))}
         </div>
-        <div className="ttl-break-head">
-          <b>Cash breakdown</b>
-          <span>{by === "accounts" ? "By account" : "By fund"}</span>
-        </div>
+        <div className="ttl-break-head"><b>{by === "services" ? "Ways we can help" : "Project stages"}</b><span>{by === "services" ? "Kova Digital" : "Workflow"}</span></div>
         <div className="ttl-bar ttl-bar-lg">
-          {parts.slice(0, 3).map((p, i) => (
-            <span key={p.name} style={{ width: w[i] + "%", background: colors[i % colors.length] }} />
-          ))}
+          {parts.slice(0, 3).map((p, i) => <span key={p.name} style={{ width: w[i] + "%", background: colors[i % colors.length] }} />)}
         </div>
         <div className="ttl-legend">
-          {parts.slice(0, 3).map((p, i) => (
-            <span key={p.name}>
-              <i style={{ background: colors[i % colors.length] }} />
-              {pct[i]}% {p.name}
-            </span>
-          ))}
+          {parts.slice(0, 3).map((p, i) => <span key={p.name}><i style={{ background: colors[i % colors.length] }} />{p.name}</span>)}
         </div>
       </div>
     </div>
@@ -1746,6 +1738,7 @@ export default function TealTreasuryLanding({
   onGetStarted,
   height = "100svh",
   className,
+  children,
 }: TealTreasuryLandingProps) {
   const pal = resolvePalette(palette)
   const reduced = useReduced()
@@ -1996,20 +1989,29 @@ export default function TealTreasuryLanding({
         <div className="ttl-device-wrap">
           <div className="ttl-device">
             <div className="ttl-device-bezel">
-              <Dashboard brand={brand} fund={fund} accounts={accounts} activity={activity} colors={colors} reduced={reduced} onConfirm={confirmTransfer} />
+              {brand === "Kova Digital" ? <KovaStudioDashboard /> : <Dashboard brand={brand} fund={fund} accounts={accounts} activity={activity} colors={colors} reduced={reduced} onConfirm={confirmTransfer} />}
             </div>
           </div>
           <div className="ttl-floats" aria-live="polite">
-            <div className="ttl-float">
-              <div className="ttl-float-in">
-                <FlowCard title="Internal transfer" amount={last.amount} from={last.from} to={last.to} flash={last.n} />
-              </div>
-            </div>
-            <div className="ttl-float ttl-float-2">
-              <div className="ttl-float-in">
-                <FlowCard title="Outgoing wire" amount={2150000} note="to portfolio company" from="Operating" to="Bank Point LLC" />
-              </div>
-            </div>
+            {brand === "Kova Digital" ? (
+              <>
+                <div className="ttl-float">
+                  <div className="ttl-float-in">
+                    <div className="kova-studio-float-card"><span>DESIGN DIRECTION</span><b>Visual identity, aligned.</b><small>Brand · UI / UX</small><i>✓</i></div>
+                  </div>
+                </div>
+                <div className="ttl-float ttl-float-2">
+                  <div className="ttl-float-in">
+                    <div className="kova-studio-float-card"><span>PROJECT DELIVERY</span><b>Built for every screen.</b><small>Responsive · Tested · Ready</small><i>↗</i></div>
+                  </div>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="ttl-float"><div className="ttl-float-in"><FlowCard title="Internal transfer" amount={last.amount} from={last.from} to={last.to} flash={last.n} /></div></div>
+                <div className="ttl-float ttl-float-2"><div className="ttl-float-in"><FlowCard title="Outgoing wire" amount={2150000} note="to portfolio company" from="Operating" to="Bank Point LLC" /></div></div>
+              </>
+            )}
           </div>
         </div>
       </section>
@@ -2134,6 +2136,8 @@ export default function TealTreasuryLanding({
         </section>
       ) : null}
 
+      {children}
+
       {footer ? (
         <footer className="ttl-foot">
           <div className="ttl-wrap">
@@ -2155,21 +2159,14 @@ export default function TealTreasuryLanding({
             </div>
             <div className="ttl-foot-bar">
               <div className="ttl-foot-legal-links">
-                <a href="#">Terms</a>
-                <a href="#">Privacy</a>
-                <a href="#">Disclosures</a>
-                <span>© {brand}</span>
+                <a href="#services">Services</a>
+                <a href="#pricing">Packages</a>
+                <a href="#work">Selected work</a>
+                <span>© {brand} {new Date().getFullYear()}</span>
               </div>
-              <div className="ttl-social">
-                {[
-                  { label: "X", d: "M4 4l16 16M20 4L4 20" },
-                  { label: "LinkedIn", d: "M7 10v7M7 7v.01M11 17v-7M11 13a3 3 0 016 0v4" },
-                  { label: "YouTube", d: "M10 9l5 3-5 3zM3 12c0-3 .5-5 3-5.5C8 6 16 6 18 6.5c2.5.5 3 2.5 3 5.5s-.5 5-3 5.5c-2 .5-10 .5-12 0C3.5 17 3 15 3 12z" },
-                ].map((s) => (
-                  <a key={s.label} href="#" aria-label={s.label} onClick={(e) => e.preventDefault()}>
-                    <Icon d={s.d} size={15} />
-                  </a>
-                ))}
+              <div className="ttl-social kova-footer-social">
+                <a href="mailto:aadi.in@protonmail.com" aria-label="Email Kova Digital"><Icon d={I.mail} size={15} /></a>
+                <a href="https://instagram.com/by.kovadigital" target="_blank" rel="noreferrer" aria-label="Kova Digital on Instagram"><Icon d={I.instagram} size={15} /></a>
               </div>
             </div>
             <p className="ttl-legal">{footer.legal ?? brand + " is a made-up company and this page is a template. Nothing here is an offer of banking, investment or insurance products. Deposit insurance figures are illustrative; FDIC coverage applies only to deposits held at insured banks, up to the standard limit per depositor, per bank, per ownership category."}</p>
