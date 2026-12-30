@@ -2199,7 +2199,7 @@ function StatTile({ s, reduced }: { s: TtlStat; reduced: boolean }) {
 }
 
 const TTL_CSS = `
-.ttl-root{--ttl-sans:"Inter Tight","Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;min-height:var(--ttl-h);background:var(--ttl-page);color:var(--ttl-ink);font-family:var(--ttl-sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip;isolation:isolate}
+.ttl-root{--ttl-sans:"Manrope",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--ttl-display:"Space Grotesk","Manrope",ui-sans-serif,sans-serif;position:relative;min-height:var(--ttl-h);background:var(--ttl-page);color:var(--ttl-ink);font-family:var(--ttl-sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip;isolation:isolate}
 .ttl-root *,.ttl-root *::before,.ttl-root *::after{box-sizing:border-box}
 .ttl-root :where(button){font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 .ttl-root :where(input){font:inherit;color:inherit}
