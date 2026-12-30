@@ -148,7 +148,36 @@ function App(){
   <TealTreasuryLanding brand="Kova Digital" palette={dark?{page:'#0b100e',paper:'#141b17',ink:'#edf3ed',muted:'#a0aea4',rule:'#29362e',deep:'#080d0b',deepInk:'#edf3ed',deepMuted:'#9aab9e',gold:'#c7a66a',lilac:'#26372d',lilacInk:'#e0eee2',accent:'#9ac5a4',accentInk:'#0b100e',good:'#8cc79c',chart:['#9ac5a4','#c7a66a','#7d9dca'],glow:['#1c3b2a','#493824','#263c49']}:{page:'#f4f3ed',paper:'#fffefa',ink:'#172a27',muted:'#68736d',rule:'#dfdfd5',deep:'#142c28',deepInk:'#f1f3ec',deepMuted:'#a6b5ac',gold:'#a17b45',lilac:'#dce6dc',lilacInk:'#203b31',accent:'#173b32',accentInk:'#ffffff',good:'#477b5c',chart:['#173b32','#a17b45','#9eaf9e'],glow:['#cbdccf','#e7d9bd','#d6d9e8']}}
    nav={{products:[{label:'Websites',text:'Business websites and focused landing pages.',href:'#services'},{label:'Web applications',text:'Dashboards, tools and custom digital experiences.',href:'#services'},{label:'Selected work',text:'Independent projects from the Kova workbench.',href:'#work'}],links:[{label:'Services',href:'#services'},{label:'Packages',href:'#pricing'},{label:'Process',href:'#process'},{label:'About',href:'#about'},{label:'FAQ',href:'#faq'}],login:null,cta:{label:'Start a project',href:'#contact'}}}
    hero={{title:'Thoughtfully designed.\n*Custom built.*',text:'Kova Digital creates modern websites and custom digital experiences for businesses, startups, creators and individuals — with thoughtful design and practical functionality.',primary:{label:'Explore services',href:'#services'},secondary:{label:'Start a project',href:'#contact'}}}
-   benefits={null} features={null} coverage={null} pricing={null} faq={null} cta={null} operating={null} resources={null} footer={null}
+   accounts={[
+    {id:'design',name:'Design',kind:'Creative direction · UI / UX',balance:48},
+    {id:'build',name:'Development',kind:'Websites · Tools · Applications',balance:32},
+    {id:'launch',name:'Delivery',kind:'Testing · Launch · Support',balance:20}
+   ]}
+   activity={[
+    {id:'a1',date:'01',text:'Discover the idea and define the brief',account:'Design',amount:1,status:'Settled'},
+    {id:'a2',date:'02',text:'Shape the experience and build',account:'Development',amount:1,status:'Pending'},
+    {id:'a3',date:'03',text:'Test, refine and prepare for launch',account:'Delivery',amount:1,status:'Scheduled'}
+   ]}
+   fund="Kova Digital · Interactive studio preview"
+   benefits={{label:'The Kova approach',text:'A good digital experience should feel *clear to navigate, thoughtful to look at,* and genuinely useful to the people it serves.',stats:[]}}
+   features={{label:'How we shape digital experiences',items:[
+    {title:'Start with a clear direction',text:'Every project begins with its purpose, audience and requirements. We shape the structure and visual direction around what the experience needs to achieve.'},
+    {title:'Make every interaction count',text:'Responsive layouts, considered motion and practical functionality come together to make the experience feel natural across screens.'},
+    {title:'Bring the whole experience together',text:'From the first interface to the final details, the build is tested and refined so the finished experience feels consistent and ready to use.'}
+   ]}}
+   coverage={null} pricing={null} faq={null}
+   cta={null}
+   operating={{title:'Small details. Better digital experiences.',text:'Kova Digital brings design, development and practical thinking together—so your website or digital product feels considered from the first interaction to the final detail.',link:{label:'Explore the Kova approach',href:'#why'}}}
+   resources={{title:'Independent projects from the workbench',items:[
+    {title:'Anvil · Browser productivity toolkit',tag:'Personal project',art:'dashboard',href:'https://drphrma.github.io/Anvil/'},
+    {title:'AadiOS · Digital interface project',tag:'Personal project',art:'report',href:'https://drphrma.github.io/AadiOS/'},
+    {title:'Project PepperVA · Local assistant',tag:'Personal project',art:'multi',href:'https://pepperva.runs-on.dev/'}
+   ]}}
+   footer={{columns:[
+    {title:'Explore',links:[{label:'Services',href:'#services'},{label:'Packages',href:'#pricing'},{label:'Selected work',href:'#work'}]},
+    {title:'The studio',links:[{label:'Our approach',href:'#why'},{label:'About the founder',href:'#about'},{label:'FAQs',href:'#faq'}]},
+    {title:'Get in touch',links:[{label:'Email Kova Digital',href:'mailto:aadi.in@protonmail.com'},{label:'Instagram',href:'https://instagram.com/by.kovadigital'}]}
+   ],legal:'Kova Digital is an independent digital studio. Projects shown are personal projects unless clearly stated otherwise.'}}
   />
   <KovaContent hi={hi}/>
  </div>
