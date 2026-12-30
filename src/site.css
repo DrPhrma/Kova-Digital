@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap");
 html{scroll-behavior:smooth}body{margin:0}#root{min-height:100vh}.ttl-root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.ttl-root a{cursor:pointer}::selection{background:#cbdccf;color:#142c28}
 
 /* Kova Digital theme switch */
@@ -26,3 +27,26 @@ html{scroll-behavior:smooth}body{margin:0}#root{min-height:100vh}.ttl-root{font-
 .ttl-root a:hover{text-decoration-color:#c7a66a}
 @media(hover:none),(pointer:coarse){.kova-cursor-ring,.kova-cursor-core,.kova-cursor-trail{display:none}}
 @media(prefers-reduced-motion:reduce){.kova-cursor-ring,.kova-cursor-core,.kova-cursor-trail{display:none!important}.ttl-root a,.ttl-root button,.ttl-root input,.ttl-root textarea,.ttl-root select{transition:none!important;scroll-behavior:auto!important}}
+
+
+/* Kova typography system — confident display, clear body */
+.ttl-root{font-family:"Manrope",ui-sans-serif,system-ui,sans-serif;font-weight:450}
+.ttl-root .ttl-h1,.ttl-root .ttl-h2,.ttl-root .ttl-h3,
+.ttl-root .ttl-price-big,.ttl-root .ttl-total,.ttl-root .ttl-rep-total,
+.ttl-root .ttl-stat-value,.ttl-root .ttl-benefits-text,
+.ttl-root .ttl-res-title,.ttl-root .ttl-faq-title{
+  font-family:"Space Grotesk","Manrope",ui-sans-serif,sans-serif;
+  font-weight:650;
+  letter-spacing:-.045em;
+}
+.ttl-root .ttl-h1{font-weight:700;letter-spacing:-.055em;line-height:.98}
+.ttl-root .ttl-h2{font-weight:650;letter-spacing:-.045em}
+.ttl-root .ttl-h3{font-weight:650;letter-spacing:-.025em}
+.ttl-root .ttl-brand{font-family:"Space Grotesk","Manrope",sans-serif;font-weight:700;letter-spacing:-.035em}
+.ttl-root .ttl-nav-link,.ttl-root .ttl-btn{font-family:"Manrope",sans-serif;font-weight:700}
+.ttl-root .ttl-hero-text,.ttl-root .ttl-benefits-text,.ttl-root .ttl-feat p,
+.ttl-root .ttl-price-intro,.ttl-root .ttl-faq-list,.ttl-root .ttl-legal{
+  font-family:"Manrope",ui-sans-serif,system-ui,sans-serif;
+}
+.kova-theme-toggle{font-family:"Manrope",ui-sans-serif,system-ui,sans-serif;font-weight:700}
+@media(prefers-reduced-motion:reduce){.ttl-root .ttl-h1,.ttl-root .ttl-h2,.ttl-root .ttl-h3{transition:none}}
