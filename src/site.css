@@ -50,3 +50,28 @@ html{scroll-behavior:smooth}body{margin:0}#root{min-height:100vh}.ttl-root{font-
 }
 .kova-theme-toggle{font-family:"Manrope",ui-sans-serif,system-ui,sans-serif;font-weight:700}
 @media(prefers-reduced-motion:reduce){.ttl-root .ttl-h1,.ttl-root .ttl-h2,.ttl-root .ttl-h3{transition:none}}
+
+/* Kova visual depth pass — preserve the existing composition */
+.ttl-root{
+ background-image:radial-gradient(ellipse at 50% 7%,color-mix(in srgb,var(--ttl-lilac) 16%,transparent),transparent 38%),radial-gradient(ellipse at 4% 42%,color-mix(in srgb,var(--ttl-gold) 7%,transparent),transparent 28%);
+}
+.ttl-hero{isolation:isolate;overflow:hidden}
+.ttl-hero:before{content:"";position:absolute;z-index:-1;left:50%;top:4%;width:min(920px,110vw);height:460px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,color-mix(in srgb,var(--ttl-lilac) 24%,transparent),transparent 68%);filter:blur(28px);pointer-events:none;animation:kova-ambient 12s ease-in-out infinite alternate}
+.ttl-hero-grid{opacity:.72;background-size:54px 54px}
+.ttl-root .ttl-h1{text-wrap:balance;text-shadow:0 5px 36px color-mix(in srgb,var(--ttl-lilac) 16%,transparent)}
+.ttl-root .ttl-h1 .ttl-gold,.ttl-root .ttl-h2 .ttl-gold{background:linear-gradient(115deg,var(--ttl-gold),color-mix(in srgb,var(--ttl-gold) 55%,white),var(--ttl-gold));background-size:180% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:kova-metal 7s ease-in-out infinite}
+.ttl-device-bezel{border:1px solid color-mix(in srgb,var(--ttl-gold) 20%,transparent);box-shadow:0 1px 0 rgba(255,255,255,.1) inset,0 55px 110px -48px rgba(0,0,0,.5),0 0 70px -42px color-mix(in srgb,var(--ttl-lilac) 55%,transparent)}
+.ttl-flow{border-color:color-mix(in srgb,var(--ttl-gold) 24%,transparent);box-shadow:0 24px 60px -24px rgba(0,0,0,.62),0 0 28px -18px var(--ttl-gold);backdrop-filter:blur(14px)}
+.ttl-root .ttl-btn{position:relative;overflow:hidden;isolation:isolate}
+.ttl-root .ttl-btn:before{content:"";position:absolute;inset:0;z-index:-1;transform:translateX(-115%);background:linear-gradient(105deg,transparent 25%,rgba(255,255,255,.22) 48%,transparent 70%);transition:transform .65s cubic-bezier(.2,.8,.2,1)}
+.ttl-root .ttl-btn:hover:before{transform:translateX(115%)}
+.ttl-root .ttl-btn:hover{box-shadow:0 12px 34px -18px color-mix(in srgb,var(--ttl-gold) 60%,transparent)}
+.ttl-root :where(.ttl-card,.ttl-feature,.ttl-op-card,.ttl-faq-item,.ttl-res-card){transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s,box-shadow .28s,background-color .28s}
+.ttl-root :where(.ttl-card,.ttl-feature,.ttl-op-card,.ttl-res-card):hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--ttl-gold) 42%,var(--ttl-rule));box-shadow:0 20px 48px -32px rgba(0,0,0,.35),0 0 0 1px color-mix(in srgb,var(--ttl-gold) 12%,transparent)}
+.ttl-root .ttl-sec{position:relative}
+.ttl-root .ttl-sec:not(.ttl-hero):not(.ttl-price):after{content:"";position:absolute;top:0;left:50%;width:min(86%,1080px);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--ttl-rule),color-mix(in srgb,var(--ttl-gold) 35%,var(--ttl-rule)),var(--ttl-rule),transparent);pointer-events:none}
+.ttl-root .ttl-k{letter-spacing:.14em;font-weight:800}
+@keyframes kova-ambient{from{transform:translateX(-50%) scale(.94);opacity:.65}to{transform:translateX(-50%) scale(1.08);opacity:1}}
+@keyframes kova-metal{0%,100%{background-position:0% center}50%{background-position:100% center}}
+@media(hover:none),(pointer:coarse){.ttl-root :where(.ttl-card,.ttl-feature,.ttl-op-card,.ttl-res-card):hover{transform:none;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){.ttl-hero:before,.ttl-root .ttl-h1 .ttl-gold,.ttl-root .ttl-h2 .ttl-gold{animation:none}.ttl-root .ttl-btn:before{display:none}.ttl-root :where(.ttl-card,.ttl-feature,.ttl-op-card,.ttl-res-card){transition:none}}
